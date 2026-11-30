@@ -150,10 +150,10 @@ Projeto desenvolvido como trabalho do curso.
 
 | Nome | Responsabilidade |
 |---|---|
-| Kinkin | Desenvolvimento do site |
-| *(nome)* | *(parte do projeto)* |
-| *(nome)* | *(parte do projeto)* |
-| *(nome)* | *(parte do projeto)* |
+| anakin | Desenvolvimento do site |
+| pierre | a base do site |
+| miguel | sintese de voz |
+| davi | bot do discord |
 
 ---
 
