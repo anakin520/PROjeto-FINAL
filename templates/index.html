@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClimaSaúde – Cuide da sua saúde num clima que muda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <header class="topo">
+    <a class="logo" href="/">ClimaSaúde</a>
+    <nav>
+      <a href="#como-afeta">Como o clima afeta você</a>
+      <a href="#pergunte">Pergunte à IA</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="pergunte">
+      <h1>O clima está mudando. Sua saúde sente.</h1>
+      <p class="hero-texto">
+        Calor forte, frio repentino e ar ruim deixam o corpo mais sujeito a gripes
+        e problemas respiratórios. Conte o que você está sentindo e receba
+        cuidados práticos.
+      </p>
+
+      <form class="pergunta" method="POST" action="/#resposta">
+        <label for="problema">O que está acontecendo com você?</label>
+        <textarea id="problema" name="problema" rows="4"
+          placeholder="Ex.: peguei gripe depois de uma semana de calor e noites frias"
+          required></textarea>
+        <button type="submit">Receber dicas</button>
+      </form>
+
+      <!-- Resposta da IA: o Flask envia a variável "resposta" -->
+      {% if resposta %}
+       <section class="resposta" id="resposta" aria-live="polite">
+        <h2>Dicas para você</h2>
+        <p>{{ resposta }}</p>
+        <button type="button" id="ouvir">Ouvir a resposta</button>
+      </section>
+      {% endif %}
+    </section>
+
+    <section class="como-afeta" id="como-afeta">
+      <h2>Como o clima afeta a saúde</h2>
+      <ul class="lista">
+        <li>
+          <h3>Calor extremo</h3>
+          <p>Causa desidratação, cansaço e piora problemas do coração e da respiração.</p>
+        </li>
+        <li>
+          <h3>Mudanças bruscas de temperatura</h3>
+          <p>Facilitam gripes e resfriados, principalmente em crianças e idosos.</p>
+        </li>
+        <li>
+          <h3>Ar poluído e seco</h3>
+          <p>Irrita as vias respiratórias e agrava alergias e asma.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>As dicas da IA não substituem um médico. Se os sintomas continuarem ou piorarem, procure atendimento de saúde.</p>
+  </footer>
+
+</body>
+</html>
