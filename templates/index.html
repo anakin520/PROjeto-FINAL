@@ -40,7 +40,7 @@
       {% if resposta %}
        <section class="resposta" id="resposta" aria-live="polite">
         <h2>Dicas para você</h2>
-        <p>{{ resposta }}</p>
+       <p id="texto-resposta">{{ resposta }}</p>
         <button type="button" id="ouvir">Ouvir a resposta</button>
       </section>
       {% endif %}
@@ -68,6 +68,20 @@
   <footer class="rodape">
     <p>As dicas da IA não substituem um médico. Se os sintomas continuarem ou piorarem, procure atendimento de saúde.</p>
   </footer>
+
+<script>
+  const botao = document.getElementById("ouvir");
+  if (botao) {
+    botao.addEventListener("click", function () {
+      const texto = document.getElementById("texto-resposta").innerText.replace(/[*#_]/g, "");
+      fetch("/ouvir", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: "texto=" + encodeURIComponent(texto)
+      });
+    });
+  }
+</script>
 
 </body>
 </html>
