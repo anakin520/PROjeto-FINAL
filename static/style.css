@@ -171,3 +171,7 @@ button:hover { background: var(--azul-escuro); }
 }
 
 .rodape p { max-width: 60ch; margin: 0 auto; }
+button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}

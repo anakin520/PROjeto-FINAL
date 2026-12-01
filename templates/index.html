@@ -33,7 +33,7 @@
         <textarea id="problema" name="problema" rows="4"
           placeholder="Ex.: peguei gripe depois de uma semana de calor e noites frias"
           required></textarea>
-        <button type="submit">Receber dicas</button>
+        <button type="submit" id="enviar">Receber dicas</button>
       </form>
 
       <!-- Resposta da IA: o Flask envia a variável "resposta" -->
@@ -82,6 +82,13 @@
     });
   }
 </script>
-
+<script>
+  const formulario = document.querySelector(".pergunta");
+  const botaoEnviar = document.getElementById("enviar");
+  formulario.addEventListener("submit", function () {
+    botaoEnviar.disabled = true;
+    botaoEnviar.textContent = "Pensando...";
+  });
+</script>
 </body>
 </html>
