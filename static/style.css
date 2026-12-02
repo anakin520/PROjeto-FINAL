@@ -175,3 +175,6 @@ button:disabled {
   opacity: 0.7;
   cursor: wait;
 }
+.resposta p {
+  white-space: pre-line;
+}
