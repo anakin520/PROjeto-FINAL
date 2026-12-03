@@ -30,7 +30,7 @@
 
       <form class="pergunta" method="POST" action="/#resposta">
         <label for="problema">O que está acontecendo com você?</label>
-        <textarea id="problema" name="problema" rows="4"
+        <textarea id="problema" name="problema" rows="4" maxlength="500"
           placeholder="Ex.: peguei gripe depois de uma semana de calor e noites frias"
           required></textarea>
         <button type="submit" id="enviar">Receber dicas</button>
@@ -113,14 +113,20 @@
 <script>
   const botao = document.getElementById("ouvir");
   if (botao) {
-    botao.addEventListener("click", function () {
-      const texto = document.getElementById("texto-resposta").innerText.replace(/[*#_]/g, "");
-      fetch("/ouvir", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: "texto=" + encodeURIComponent(texto)
+    if (!("speechSynthesis" in window)) {
+      botao.style.display = "none";
+    } else {
+      botao.addEventListener("click", function () {
+        window.speechSynthesis.cancel();
+        const texto = document.getElementById("texto-resposta").innerText
+          .replace(/[*#_]/g, "")
+          .replace(/^\s*-\s*/gm, "");
+        const fala = new SpeechSynthesisUtterance(texto);
+        fala.lang = "pt-BR";
+        fala.rate = 0.95;
+        window.speechSynthesis.speak(fala);
       });
-    });
+    }
   }
 </script>
 <script>
