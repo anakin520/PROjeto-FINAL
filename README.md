@@ -5,7 +5,9 @@
 ### Cuide da sua saúde num clima que está mudando
 
 Um site com **inteligência artificial** que recebe o que você está sentindo e devolve **dicas práticas** para lidar com os efeitos das mudanças climáticas na saúde, e ainda **lê a resposta em voz alta**.
+### 🌐 [Acesse o site ao vivo](https://climasaude.onrender.com)
 
+*Na primeira abertura, o site pode levar cerca de 1 minuto para acordar. É só esperar.*
 ![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-servidor-000000?style=for-the-badge&logo=flask&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Gemini-IA-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)
